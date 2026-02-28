@@ -1,0 +1,17 @@
+<view style="padding-bottom:120rpx;">
+<view class="cattabs">
+  <text wx:for="{{cats}}" wx:key="*this" class="ct {{cat==item?'cta':''}}" bindtap="switchCat" data-c="{{item}}">{{catNames[index]}}</text>
+</view>
+<view class="card">
+  <view class="row">
+    <picker range="{{units}}" value="{{from}}" bindchange="changeFrom"><view class="pk">{{units[from]}} ▼</view></picker>
+    <input class="input-box" style="flex:1;text-align:right;font-size:36rpx" type="digit" placeholder="输入" value="{{val}}" bindinput="input"/>
+  </view>
+  <view class="swapc" bindtap="swap"><text class="swapb">⇅</text></view>
+  <view class="row rrow">
+    <picker range="{{units}}" value="{{to}}" bindchange="changeTo"><view class="pk">{{units[to]}} ▼</view></picker>
+    <text class="rtext">{{result || '---'}}</text>
+  </view>
+</view>
+</view>
+

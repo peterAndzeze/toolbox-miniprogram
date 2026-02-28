@@ -1,0 +1,25 @@
+<view style="padding-bottom:120rpx;">
+<view class="card">
+  <text class="label">身高 (cm)</text>
+  <input class="input-box" type="digit" placeholder="如 170" value="{{height}}" bindinput="inputH"/>
+  <text class="label">体重 (kg)</text>
+  <input class="input-box" type="digit" placeholder="如 65" value="{{weight}}" bindinput="inputW"/>
+  <button class="btn-primary" style="margin-top:30rpx" bindtap="calc">计算</button>
+  <button class="btn-secondary" style="margin-top:16rpx" bindtap="reset">重置</button>
+</view>
+<view class="card" wx:if="{{done}}">
+  <view class="result" style="background:{{color}}">
+    <text class="rval">{{bmi}}</text>
+    <text class="rlabel">{{level}}</text>
+  </view>
+  <text class="tip">{{tip}}</text>
+</view>
+<view class="card" wx:if="{{history.length > 0}}">
+  <text class="stitle">历史记录</text>
+  <view class="hitem" wx:for="{{history}}" wx:key="index">
+    <text>{{item.date}}</text>
+    <text>{{item.bmi}} {{item.level}}</text>
+  </view>
+</view>
+</view>
+

@@ -1,0 +1,36 @@
+<view style="padding-bottom:120rpx;">
+<view class="tabs">
+  <text class="tab {{mode=='num'?'on':''}}" bindtap="switchTab" data-m="num">随机数</text>
+  <text class="tab {{mode=='draw'?'on':''}}" bindtap="switchTab" data-m="draw">抽签</text>
+</view>
+<view wx:if="{{mode=='num'}}">
+  <view class="card">
+    <view class="frow">
+      <view class="fcol"><text class="fl">最小</text><input class="input-box" type="number" value="{{min}}" bindinput="inputMin"/></view>
+      <text style="padding-top:40rpx;color:#ccc">~</text>
+      <view class="fcol"><text class="fl">最大</text><input class="input-box" type="number" value="{{max}}" bindinput="inputMax"/></view>
+      <view class="fcol" style="flex:0.5"><text class="fl">个数</text><input class="input-box" type="number" value="{{count}}" bindinput="inputCount"/></view>
+    </view>
+    <button class="btn-primary" style="margin-top:24rpx" bindtap="gen">生成</button>
+  </view>
+  <view class="card numbox" wx:if="{{nums.length}}">
+    <view class="ni {{anim?'pulse':''}}" wx:for="{{nums}}" wx:key="index">{{item}}</view>
+  </view>
+</view>
+<view wx:if="{{mode=='draw'}}">
+  <view class="card">
+    <view style="display:flex;gap:12rpx"><input class="input-box" style="flex:1" placeholder="输入选项" value="{{drawInput}}" bindinput="inputDraw" bindconfirm="addItem"/><button class="btn-primary" style="padding:20rpx 30rpx;font-size:26rpx" bindtap="addItem">添加</button></view>
+    <view class="presets"><text class="pbtn" bindtap="preset" data-t="lunch">今天吃啥</text><text class="pbtn" bindtap="preset" data-t="yesno">做不做</text><text class="pbtn" bindtap="preset" data-t="week">星期几</text></view>
+  </view>
+  <view class="card" wx:if="{{items.length}}">
+    <view class="tags"><view class="tag" wx:for="{{items}}" wx:key="index"><text>{{item}}</text><text class="tagx" bindtap="removeItem" data-i="{{index}}">×</text></view></view>
+    <button class="btn-primary" style="margin-top:24rpx" bindtap="draw">开始抽签</button>
+    <text style="display:block;text-align:center;color:#999;font-size:22rpx;margin-top:12rpx" bindtap="clearItems">清空</text>
+  </view>
+  <view class="card drcard" wx:if="{{drawResult}}">
+    <text class="drl">{{drawAnim?'抽签中':'结果'}}</text>
+    <text class="drv">{{drawResult}}</text>
+  </view>
+</view>
+</view>
+

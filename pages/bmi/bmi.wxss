@@ -1,0 +1,7 @@
+.label { display:block; font-size:26rpx; color:#666; margin:20rpx 0 10rpx; }
+.result { border-radius:16rpx; padding:40rpx; text-align:center; margin:20rpx 0; }
+.rval { font-size:72rpx; font-weight:bold; color:#fff; display:block; }
+.rlabel { font-size:28rpx; color:rgba(255,255,255,0.9); display:block; margin-top:8rpx; }
+.tip { font-size:26rpx; color:#666; display:block; margin-top:16rpx; }
+.stitle { font-size:28rpx; font-weight:600; display:block; margin-bottom:16rpx; }
+.hitem { display:flex; justify-content:space-between; padding:12rpx 0; border-bottom:1rpx solid #f0f0f0; font-size:24rpx; color:#888; }

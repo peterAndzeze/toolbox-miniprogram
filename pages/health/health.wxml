@@ -1,0 +1,67 @@
+<view class="hpage">
+  <!-- 顶部状态卡片 -->
+  <view class="topcard">
+    <view class="toprow">
+      <view class="streak-box">
+        <text class="streak-num">{{streak}}</text>
+        <text class="streak-label">连续打卡</text>
+      </view>
+      <view class="progress-box">
+        <view class="ring-wrap">
+          <view class="ring-bg"></view>
+          <view class="ring-text">{{percent}}%</view>
+        </view>
+        <text class="progress-label">今日进度</text>
+      </view>
+      <view class="water-box">
+        <text class="water-num">{{waterCount}}/{{waterTotal}}</text>
+        <text class="water-label">今日饮水</text>
+      </view>
+    </view>
+    <text class="motivate">{{motivate}}</text>
+  </view>
+
+  <!-- 近7天打卡日历 -->
+  <view class="weekbar">
+    <view wx:for="{{weekDays}}" wx:key="date" class="wday {{item.isToday?'wtoday':''}}">
+      <text class="wlabel">{{item.label}}</text>
+      <view class="wdot {{item.done?'wdone':''}}">{{item.date}}</view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="section-title">
+    <text>今日任务</text>
+    <text class="done-count">{{doneCount}}/{{total}}</text>
+  </view>
+
+  <view class="task-list">
+    <view wx:for="{{tasks}}" wx:key="id" class="task-item {{item.checked?'task-done':''}}" bindtap="toggle" data-id="{{item.id}}">
+      <view class="task-check {{item.checked?'checked':''}}">
+        <text wx:if="{{item.checked}}">✓</text>
+      </view>
+      <text class="task-icon">{{item.icon}}</text>
+      <text class="task-name {{item.checked?'name-done':''}}">{{item.name}}</text>
+      <text class="task-del" wx:if="{{item.id.indexOf('custom_')===0}}" catchtap="removeCustom" data-id="{{item.id}}">x</text>
+    </view>
+  </view>
+
+  <!-- 添加自定义任务 -->
+  <view class="add-area">
+    <view class="add-btn" bindtap="toggleCustom" wx:if="{{!showCustom}}">
+      <text>+ 添加自定义任务</text>
+    </view>
+    <view class="add-form" wx:if="{{showCustom}}">
+      <input class="add-input" placeholder="输入任务名称" value="{{customName}}" bindinput="inputCustom" bindconfirm="addCustomTask"/>
+      <view class="add-actions">
+        <view class="abtn abtn-ok" bindtap="addCustomTask">添加</view>
+        <view class="abtn abtn-cancel" bindtap="toggleCustom">取消</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分享提示 -->
+  <view class="share-tip">
+    <button class="share-btn" open-type="share">分享打卡记录给好友</button>
+  </view>
+</view>

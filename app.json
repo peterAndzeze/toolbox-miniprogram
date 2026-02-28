@@ -1,0 +1,23 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/photo/photo",
+    "pages/health/health",
+    "pages/bmi/bmi",
+    "pages/timer/timer",
+    "pages/dice/dice",
+    "pages/converter/converter",
+    "pages/random/random",
+    "pages/date/date",
+    "pages/score/score",
+    "pages/ruler/ruler"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#4A90D9",
+    "navigationBarTitleText": "日常工具箱",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "style": "v2",
+  "renderer": "webview"
+}

@@ -1,0 +1,15 @@
+page { display:flex; flex-direction:column; height:100vh; }
+.top { display:flex; justify-content:space-between; align-items:center; padding:16rpx 20rpx; background:#fff; z-index:10; box-shadow:0 2rpx 6rpx rgba(0,0,0,0.05); }
+.lens { display:flex; gap:10rpx; }
+.lb { padding:10rpx 20rpx; background:#f0f0f0; border-radius:8rpx; font-size:22rpx; color:#666; }
+.lba { background:#4A90D9; color:#fff; }
+.calbtn { font-size:22rpx; color:#4A90D9; padding:10rpx 20rpx; border:1rpx solid #4A90D9; border-radius:8rpx; }
+.rscroll { flex:1; }
+.ruler { position:relative; background:#FFF9E6; }
+.mk { position:absolute; left:0; display:flex; align-items:center; }
+.mkline { height:2rpx; background:#333; }
+.mk-cm .mkline { width:100rpx; height:3rpx; background:#222; }
+.mk-half .mkline { width:64rpx; background:#666; }
+.mk-mm .mkline { width:36rpx; background:#aaa; }
+.mklabel { font-size:26rpx; font-weight:600; margin-left:12rpx; font-family:Menlo,monospace; }
+.bottom { padding:12rpx 20rpx; background:#fff; text-align:center; }

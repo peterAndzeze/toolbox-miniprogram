@@ -1,0 +1,21 @@
+{
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "projectname": "toolbox",
+  "appid": "wxcc03cfcae8f89b1e",
+  "libVersion": "3.3.5",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "urlCheck": false,
+    "minified": false,
+    "enhance": false,
+    "compileWorklet": false,
+    "disableSWC": true,
+    "condition": false
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  }
+}

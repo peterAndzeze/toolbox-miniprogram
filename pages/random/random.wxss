@@ -1,0 +1,18 @@
+.tabs { display:flex; margin:20rpx; background:#fff; border-radius:12rpx; overflow:hidden; }
+.tab { flex:1; text-align:center; padding:22rpx 0; font-size:28rpx; color:#999; }
+.on { background:#4A90D9; color:#fff; font-weight:600; }
+.frow { display:flex; align-items:flex-end; gap:12rpx; }
+.fcol { flex:1; }
+.fl { display:block; font-size:22rpx; color:#999; margin-bottom:8rpx; }
+.numbox { display:flex; flex-wrap:wrap; justify-content:center; gap:16rpx; padding:30rpx; }
+.ni { min-width:100rpx; padding:20rpx 24rpx; background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; font-size:40rpx; font-weight:bold; border-radius:12rpx; text-align:center; }
+.pulse { animation:pu 0.15s infinite; }
+@keyframes pu { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.presets { display:flex; gap:12rpx; margin-top:16rpx; }
+.pbtn { font-size:22rpx; color:#4A90D9; background:#ebf3fc; padding:8rpx 20rpx; border-radius:16rpx; }
+.tags { display:flex; flex-wrap:wrap; gap:12rpx; }
+.tag { display:flex; align-items:center; gap:8rpx; background:#f0f0f0; padding:10rpx 20rpx; border-radius:24rpx; font-size:26rpx; }
+.tagx { color:#999; font-size:30rpx; }
+.drcard { text-align:center; padding:50rpx; background:linear-gradient(135deg,#FFEAA7,#FDCB6E); border-radius:16rpx; margin:20rpx; }
+.drl { display:block; font-size:24rpx; color:#9B6B00; }
+.drv { display:block; font-size:64rpx; font-weight:bold; margin-top:12rpx; }

@@ -1,0 +1,36 @@
+page {
+  background: #f5f5f5;
+  font-size: 28rpx;
+  color: #333;
+}
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+.btn-primary {
+  background: #4A90D9;
+  color: #fff;
+  border: none;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+}
+.btn-primary::after { border: none; }
+.btn-secondary {
+  background: #eee;
+  color: #666;
+  border: none;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  padding: 20rpx 0;
+}
+.btn-secondary::after { border: none; }
+.input-box {
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 30rpx;
+}

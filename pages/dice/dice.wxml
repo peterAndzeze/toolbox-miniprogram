@@ -1,0 +1,37 @@
+<view style="padding-bottom:120rpx;">
+<view class="tabs">
+  <text class="tab {{mode=='dice'?'on':''}}" bindtap="switchTab" data-m="dice">掷骰子</text>
+  <text class="tab {{mode=='coin'?'on':''}}" bindtap="switchTab" data-m="coin">抛硬币</text>
+</view>
+<view wx:if="{{mode=='dice'}}">
+  <view class="card">
+    <text class="sl">骰子数量</text>
+    <view class="nums">
+      <text wx:for="{{[1,2,3,4,5,6]}}" wx:key="*this" class="nb {{count==item?'nba':''}}" bindtap="setCount" data-n="{{item}}">{{item}}</text>
+    </view>
+  </view>
+  <view class="card center">
+    <view class="dicearea" wx:if="{{results.length}}">
+      <view class="di {{rolling?'shake':''}}" wx:for="{{results}}" wx:key="index">{{item}}</view>
+    </view>
+    <text wx:else style="color:#ccc">点击下方按钮掷骰子</text>
+    <text class="dtotal" wx:if="{{total && !rolling}}">总计 {{total}} 点</text>
+  </view>
+  <view style="padding:16rpx 20rpx"><button class="btn-primary" bindtap="roll">掷骰子</button></view>
+</view>
+<view wx:if="{{mode=='coin'}}">
+  <view class="card center">
+    <text class="coinbig {{flipping?'spin':''}}">{{coinIcon}}</text>
+    <text class="coinr" wx:if="{{coinResult}}">{{coinResult}}</text>
+    <text wx:else style="color:#ccc;display:block;margin-top:20rpx">点击下方按钮抛硬币</text>
+  </view>
+  <view style="padding:16rpx 20rpx"><button class="btn-primary" bindtap="flip">抛硬币</button></view>
+</view>
+<view class="card" wx:if="{{history.length}}">
+  <view style="display:flex;justify-content:space-between;margin-bottom:16rpx">
+    <text class="sl">历史</text><text style="color:#999;font-size:24rpx" bindtap="clearLog">清空</text>
+  </view>
+  <view class="hitem" wx:for="{{history}}" wx:key="index"><text>{{item.t}} {{item.a}}</text><text>{{item.r}}</text></view>
+</view>
+</view>
+

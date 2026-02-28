@@ -1,0 +1,29 @@
+<view style="padding-bottom:120rpx;">
+<view class="bar">
+  <text class="barbtn baradd" bindtap="toggleAdd">+ 添加</text>
+  <text class="barbtn" bindtap="resetAll" wx:if="{{players.length}}">归零</text>
+  <text class="barbtn bardel" bindtap="clearAll" wx:if="{{players.length}}">清空</text>
+</view>
+<view class="card" wx:if="{{showAdd}}">
+  <view style="display:flex;gap:12rpx">
+    <input class="input-box" style="flex:1" placeholder="玩家名称" value="{{newName}}" bindinput="inputName" bindconfirm="addPlayer"/>
+    <button class="btn-primary" style="padding:20rpx 30rpx;font-size:26rpx" bindtap="addPlayer">确定</button>
+  </view>
+</view>
+<view class="empty" wx:if="{{!players.length}}"><text>点击「添加」开始计分</text></view>
+<view class="card pcard" wx:for="{{players}}" wx:key="id">
+  <view class="phead"><text class="pname">{{item.name}}</text><text class="pdel" bindtap="removePlayer" data-id="{{item.id}}">移除</text></view>
+  <text class="pscore {{item.score<0?'neg':''}}">{{item.score}}</text>
+  <view class="sbtns">
+    <text class="sb minus" bindtap="addScore" data-id="{{item.id}}" data-v="-5">-5</text>
+    <text class="sb minus" bindtap="addScore" data-id="{{item.id}}" data-v="-1">-1</text>
+    <text class="sb plus" bindtap="addScore" data-id="{{item.id}}" data-v="1">+1</text>
+    <text class="sb plus" bindtap="addScore" data-id="{{item.id}}" data-v="5">+5</text>
+  </view>
+</view>
+<view class="card" wx:if="{{history.length}}">
+  <text style="font-size:26rpx;font-weight:600;display:block;margin-bottom:12rpx">记录</text>
+  <view class="hitem" wx:for="{{history}}" wx:key="index"><text>{{item.name}}</text><text>{{item.d}}</text><text>->{{item.s}}</text></view>
+</view>
+</view>
+

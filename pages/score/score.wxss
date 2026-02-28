@@ -1,0 +1,16 @@
+.bar { display:flex; gap:12rpx; padding:20rpx; }
+.barbtn { flex:1; text-align:center; padding:18rpx 0; background:#f0f0f0; border-radius:10rpx; font-size:26rpx; color:#666; }
+.baradd { background:#4A90D9; color:#fff; }
+.bardel { color:#ff6b6b; }
+.empty { text-align:center; padding:80rpx 0; color:#ccc; font-size:28rpx; }
+.pcard { margin:12rpx 20rpx; }
+.phead { display:flex; justify-content:space-between; }
+.pname { font-size:30rpx; font-weight:600; }
+.pdel { font-size:22rpx; color:#ccc; }
+.pscore { text-align:center; font-size:72rpx; font-weight:bold; padding:16rpx 0; }
+.neg { color:#ff6b6b; }
+.sbtns { display:flex; gap:12rpx; }
+.sb { flex:1; text-align:center; padding:16rpx 0; border-radius:10rpx; font-size:28rpx; font-weight:500; }
+.minus { background:#ffecec; color:#ff6b6b; }
+.plus { background:#e8f8f0; color:#4ecdc4; }
+.hitem { display:flex; justify-content:space-between; padding:8rpx 0; border-bottom:1rpx solid #f0f0f0; font-size:22rpx; color:#999; }

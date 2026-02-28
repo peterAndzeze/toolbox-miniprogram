@@ -1,0 +1,50 @@
+.hpage { min-height: 100vh; background: #f0f4f3; padding-bottom: 40rpx; }
+
+/* 顶部卡片 */
+.topcard { background: linear-gradient(135deg, #43b37f, #3a9d6e); margin: 20rpx; border-radius: 20rpx; padding: 36rpx 24rpx 28rpx; color: #fff; }
+.toprow { display: flex; justify-content: space-around; align-items: center; }
+.streak-box, .progress-box, .water-box { text-align: center; }
+.streak-num { font-size: 56rpx; font-weight: bold; display: block; line-height: 1.1; }
+.streak-label, .progress-label, .water-label { font-size: 22rpx; opacity: 0.85; display: block; margin-top: 6rpx; }
+.water-num { font-size: 40rpx; font-weight: bold; display: block; line-height: 1.1; }
+.ring-wrap { width: 90rpx; height: 90rpx; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+.ring-bg { position: absolute; width: 90rpx; height: 90rpx; border-radius: 50%; }
+.ring-text { font-size: 28rpx; font-weight: bold; }
+.motivate { display: block; text-align: center; font-size: 24rpx; margin-top: 20rpx; opacity: 0.9; }
+
+/* 7天日历 */
+.weekbar { display: flex; justify-content: space-around; margin: 20rpx; background: #fff; border-radius: 16rpx; padding: 20rpx 12rpx; }
+.wday { text-align: center; }
+.wlabel { font-size: 22rpx; color: #999; display: block; }
+.wdot { width: 56rpx; height: 56rpx; line-height: 56rpx; border-radius: 50%; font-size: 24rpx; color: #666; margin-top: 8rpx; background: #f0f0f0; text-align: center; }
+.wdone { background: #43b37f; color: #fff; }
+.wtoday .wdot { border: 3rpx solid #43b37f; }
+.wtoday .wlabel { color: #43b37f; font-weight: bold; }
+
+/* 任务列表 */
+.section-title { display: flex; justify-content: space-between; padding: 24rpx 32rpx 12rpx; font-size: 28rpx; font-weight: 600; color: #333; }
+.done-count { font-size: 24rpx; color: #43b37f; font-weight: normal; }
+.task-list { margin: 0 20rpx; }
+.task-item { display: flex; align-items: center; background: #fff; border-radius: 14rpx; padding: 24rpx 20rpx; margin-bottom: 12rpx; transition: all 0.2s; }
+.task-done { opacity: 0.6; }
+.task-check { width: 44rpx; height: 44rpx; border-radius: 50%; border: 3rpx solid #ccc; display: flex; align-items: center; justify-content: center; margin-right: 16rpx; font-size: 28rpx; color: #fff; flex-shrink: 0; }
+.checked { background: #43b37f; border-color: #43b37f; }
+.task-icon { font-size: 36rpx; margin-right: 14rpx; }
+.task-name { font-size: 28rpx; color: #333; flex: 1; }
+.name-done { text-decoration: line-through; color: #aaa; }
+.task-del { font-size: 24rpx; color: #ccc; padding: 8rpx 16rpx; }
+
+/* 添加任务 */
+.add-area { margin: 20rpx; }
+.add-btn { text-align: center; padding: 24rpx; background: #fff; border-radius: 14rpx; color: #43b37f; font-size: 28rpx; border: 2rpx dashed #b8dece; }
+.add-form { background: #fff; border-radius: 14rpx; padding: 24rpx; }
+.add-input { background: #f5f5f5; border-radius: 10rpx; padding: 18rpx 20rpx; font-size: 28rpx; }
+.add-actions { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.abtn { flex: 1; text-align: center; padding: 18rpx; border-radius: 10rpx; font-size: 28rpx; }
+.abtn-ok { background: #43b37f; color: #fff; }
+.abtn-cancel { background: #f0f0f0; color: #666; }
+
+/* 分享 */
+.share-tip { margin: 30rpx 20rpx; }
+.share-btn { background: #fff; color: #43b37f; font-size: 26rpx; border-radius: 44rpx; border: 2rpx solid #43b37f; line-height: 2.5; }
+.share-btn::after { border: none; }

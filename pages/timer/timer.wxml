@@ -1,0 +1,32 @@
+<view style="padding-bottom:120rpx;">
+<view class="tabs">
+  <text class="tab {{mode=='sw'?'on':''}}" bindtap="switchTab" data-m="sw">秒表</text>
+  <text class="tab {{mode=='cd'?'on':''}}" bindtap="switchTab" data-m="cd">倒计时</text>
+</view>
+<view wx:if="{{mode=='sw'}}">
+  <view class="card center"><text class="big">{{display}}</text></view>
+  <view class="btns">
+    <button class="btn-secondary" bindtap="resetSw">重置</button>
+    <button class="btn-primary" bindtap="startSw">{{running?'暂停':'开始'}}</button>
+    <button class="btn-secondary" bindtap="lap">计次</button>
+  </view>
+  <view class="card" wx:if="{{laps.length}}">
+    <view class="hitem" wx:for="{{laps}}" wx:key="n"><text>#{{item.n}}</text><text>{{item.t}}</text></view>
+  </view>
+</view>
+<view wx:if="{{mode=='cd'}}">
+  <view class="card center" wx:if="{{cdRemain<=0 && !cdOn}}">
+    <view class="cdrow">
+      <input class="cdinput" type="number" value="{{cdMin}}" bindinput="inputMin"/><text class="cdunit">分</text>
+      <text class="cdsep">:</text>
+      <input class="cdinput" type="number" value="{{cdSec}}" bindinput="inputSec"/><text class="cdunit">秒</text>
+    </view>
+  </view>
+  <view class="card center" wx:else><text class="big">{{cdDisplay}}</text></view>
+  <view class="btns">
+    <button class="btn-secondary" bindtap="resetCd">重置</button>
+    <button class="btn-primary" bindtap="startCd">{{cdOn?'暂停':'开始'}}</button>
+  </view>
+</view>
+</view>
+

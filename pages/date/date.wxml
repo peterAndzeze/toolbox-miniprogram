@@ -1,0 +1,38 @@
+<view style="padding-bottom:120rpx;">
+<view class="tabs">
+  <text class="tab {{mode=='diff'?'on':''}}" bindtap="switchTab" data-m="diff">日期差</text>
+  <text class="tab {{mode=='cd'?'on':''}}" bindtap="switchTab" data-m="cd">倒数日</text>
+</view>
+<view wx:if="{{mode=='diff'}}">
+  <view class="card">
+    <view class="drow"><text>开始日期</text>
+      <picker mode="date" value="{{startDate}}" bindchange="onStartChange"><view class="dpk">{{startDate}} ▼</view></picker>
+    </view>
+    <view class="drow"><text>结束日期</text>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndChange"><view class="dpk">{{endDate}} ▼</view></picker>
+    </view>
+    <button class="btn-primary" style="margin-top:20rpx" bindtap="calcDiff">计算</button>
+  </view>
+  <view class="card center" wx:if="{{diffR}}">
+    <text class="bignum">{{diffR.abs}}</text><text class="bigunit">天</text>
+    <view class="detail"><text>{{diffR.weeks}} 周</text><text>{{diffR.hours}} 小时</text></view>
+  </view>
+</view>
+<view wx:if="{{mode=='cd'}}">
+  <view class="card" wx:if="{{showAdd}}">
+    <input class="input-box" placeholder="事件名称" value="{{newTitle}}" bindinput="inputTitle"/>
+    <picker mode="date" value="{{newDate}}" bindchange="onNewDate" style="margin-top:16rpx"><view class="dpk">{{newDate}} ▼</view></picker>
+    <view style="display:flex;gap:16rpx;margin-top:16rpx">
+      <button class="btn-primary" style="flex:1" bindtap="addCd">保存</button>
+      <button class="btn-secondary" style="flex:1" bindtap="toggleAdd">取消</button>
+    </view>
+  </view>
+  <view class="addbtn" bindtap="toggleAdd" wx:if="{{!showAdd}}"><text>+ 添加倒数日</text></view>
+  <view class="card cditem" wx:for="{{cds}}" wx:key="id">
+    <view style="flex:1"><text class="cdtitle">{{item.title}}</text><text class="cddate">{{item.date}}</text></view>
+    <view class="cdright"><text class="cdlabel">{{item.label}}</text><text class="cdnum">{{item.days==0?'!':item.abs}}</text><text class="cdlabel" wx:if="{{item.days!=0}}">天</text></view>
+    <text class="cddel" bindtap="removeCd" data-id="{{item.id}}">删除</text>
+  </view>
+</view>
+</view>
+

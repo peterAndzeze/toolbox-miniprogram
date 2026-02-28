@@ -1,0 +1,16 @@
+<view class="top">
+  <view class="lens">
+    <text wx:for="{{[5,10,15,20]}}" wx:key="*this" class="lb {{len==item?'lba':''}}" bindtap="setLen" data-n="{{item}}">{{item}}cm</text>
+  </view>
+  <text class="calbtn" bindtap="calibrate">{{calibrated?'已校准':'校准'}}</text>
+</view>
+<scroll-view class="rscroll" scroll-y style="height:calc(100vh - 200rpx - 100rpx);">
+  <view class="ruler" style="height:3000px">
+    <view wx:for="{{marks}}" wx:key="v" class="mk mk-{{item.type}}" style="top:{{item.px}}px">
+      <view class="mkline"></view>
+      <text class="mklabel" wx:if="{{item.type=='cm'}}">{{item.v}}</text>
+    </view>
+  </view>
+</scroll-view>
+<view class="bottom" style="padding-bottom:100rpx;"><text style="font-size:22rpx;color:#bbb">提示: 用硬币校准可提高精度</text></view>
+
